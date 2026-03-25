@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>审批中心</title>
+  <link rel="stylesheet" href="../../shared/page.css">
+  <link rel="stylesheet" href="./approval-center.css">
+</head>
+<body>
+  <div class="page page-list page-approval-center">
+    <div class="page-body">
+      <div class="module-shell">
+        <div class="module-tabs" id="approvalTabs">
+          <button class="module-tab active" type="button" data-tab="pending">待我审批</button>
+          <button class="module-tab" type="button" data-tab="mine">我发起的</button>
+          <button class="module-tab" type="button" data-tab="all">全部记录</button>
+        </div>
+
+        <section class="approval-hero">
+          <div class="approval-hero-copy">
+            <div class="approval-hero-kicker">Approval Center</div>
+            <h1 class="approval-hero-title">重开审批工作台</h1>
+            <p class="approval-hero-subtitle">当前只承接异常的重新打开审批，保留列表处理效率，同时把申请理由、审批意见和原异常快照放到同一块工作面里。</p>
+          </div>
+          <div class="approval-hero-side">
+            <div class="approval-current-role">当前模拟审批人：<strong id="currentApprovalUser">QiKie</strong></div>
+            <div class="page-actions">
+              <button class="btn btn-secondary" type="button" id="refreshApprovalList">刷新</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="metric-strip approval-metrics" id="approvalMetricStrip"></section>
+
+        <section class="filter-shell approval-filter-shell">
+          <div class="filter-shell-head">
+            <div class="filter-shell-title">审批筛选</div>
+            <div class="filter-shell-actions">
+              <button class="btn btn-secondary" type="button" id="clearApprovalFilters">重置</button>
+              <button class="btn btn-ghost" type="button" id="toggleApprovalFilter">收起筛选</button>
+            </div>
+          </div>
+          <div class="filter-shell-body">
+            <div class="approval-filter-grid">
+              <div class="field-item">
+                <label class="field-label">审批状态</label>
+                <select class="field-select" id="approvalStatusFilter"></select>
+              </div>
+              <div class="field-item">
+                <label class="field-label">异常模块</label>
+                <select class="field-select" id="approvalModuleFilter"></select>
+              </div>
+              <div class="field-item">
+                <label class="field-label">申请人</label>
+                <input class="field-input" id="approvalApplicantFilter" placeholder="按申请人搜索">
+              </div>
+              <div class="field-item">
+                <label class="field-label">异常编号</label>
+                <input class="field-input" id="approvalExceptionFilter" placeholder="按异常编号搜索">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="table-panel-clean">
+          <div class="table-scroll">
+            <table class="record-table wide approval-table">
+              <thead>
+                <tr>
+                  <th style="width:140px;">申请ID</th>
+                  <th style="width:150px;">异常编号</th>
+                  <th style="width:140px;">所属模块</th>
+                  <th>重开理由</th>
+                  <th style="width:110px;">申请人</th>
+                  <th style="width:150px;">申请时间</th>
+                  <th style="width:110px;">审批人</th>
+                  <th style="width:110px;">审批状态</th>
+                  <th style="width:150px;">最近动作</th>
+                    <th class="sticky-action-header" style="width:300px;">操作</th>
+                </tr>
+              </thead>
+              <tbody id="approvalTableBody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <div class="table-summary" id="approvalTableSummary">0 / 0</div>
+            <div class="status-note-inline" id="approvalInlineHint">审批人默认按 mock 组织关系静态指派。</div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="statusbar">审批中心 / 当前只承接重开审批；审批通过会把原异常恢复为处理中，驳回则保持原状态不变。</div>
+  </div>
+
+  <div class="modal-backdrop" id="approvalDetailModal">
+    <div class="modal-dialog approval-detail-dialog">
+      <div class="modal-header modal-header-compact">
+        <div>
+          <div class="modal-title">审批详情</div>
+          <div class="modal-subtitle" id="approvalDetailSubtitle">查看重开审批的申请理由、原异常快照和审批流转。</div>
+        </div>
+        <button class="modal-close" type="button" data-close-modal="approvalDetailModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="approval-detail-layout">
+          <section class="approval-card approval-card-main">
+            <div class="approval-card-head">
+              <h3 class="approval-card-title">申请信息</h3>
+              <div class="approval-status-badge" id="approvalDetailStatus">待审批</div>
+            </div>
+            <div class="approval-detail-grid" id="approvalDetailMeta"></div>
+            <div class="field-item approval-reason-block">
+              <label class="field-label">重开理由</label>
+              <div class="readonly-hint" id="approvalDetailReason" style="min-height:120px;"></div>
+            </div>
+            <div class="field-item approval-reason-block" id="approvalRejectBlock">
+              <label class="field-label">驳回理由</label>
+              <div class="readonly-hint" id="approvalDetailReject" style="min-height:88px;"></div>
+            </div>
+          </section>
+
+          <section class="approval-card">
+            <div class="approval-card-head">
+              <h3 class="approval-card-title">原异常快照</h3>
+              <button class="btn btn-secondary" type="button" id="approvalOpenException">查看关联异常</button>
+            </div>
+            <div class="approval-detail-grid compact" id="approvalExceptionSnapshot"></div>
+          </section>
+
+          <section class="approval-card approval-card-full">
+            <div class="approval-card-head">
+              <h3 class="approval-card-title">审批流转</h3>
+            </div>
+            <div class="approval-timeline" id="approvalTimeline"></div>
+          </section>
+        </div>
+      </div>
+      <div class="modal-footer approval-detail-footer">
+        <button class="btn btn-secondary" type="button" data-close-modal="approvalDetailModal">关闭</button>
+        <button class="btn btn-secondary" type="button" id="approvalRejectFromDetail">驳回</button>
+        <button class="btn btn-primary" type="button" id="approvalApproveFromDetail">同意重开</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop layer-top" id="approvalApproveModal">
+    <div class="modal-dialog" style="width:min(720px, calc(100vw - 48px));">
+      <div class="modal-header modal-header-compact">
+        <div>
+          <div class="modal-title">审批同意确认</div>
+          <div class="modal-subtitle">同意后将把原异常恢复为处理中，并记录审批操作日志。</div>
+        </div>
+        <button class="modal-close" type="button" data-close-modal="approvalApproveModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="dialog-section">
+          <div class="readonly-hint" id="approvalApproveMessage" style="min-height:96px;"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" type="button" data-close-modal="approvalApproveModal">取消</button>
+        <button class="btn btn-primary" type="button" id="approvalApproveConfirm">确认同意</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop layer-top" id="approvalRejectModal">
+    <div class="modal-dialog" style="width:min(760px, calc(100vw - 48px));">
+      <div class="modal-header modal-header-compact">
+        <div>
+          <div class="modal-title">审批驳回</div>
+          <div class="modal-subtitle">驳回后原异常状态保持不变，申请人可再次发起新的重开申请。</div>
+        </div>
+        <button class="modal-close" type="button" data-close-modal="approvalRejectModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-item">
+          <label class="field-label">驳回理由 <span class="required">*</span></label>
+          <textarea class="field-textarea" id="approvalRejectReason" placeholder="请填写驳回理由"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" type="button" data-close-modal="approvalRejectModal">取消</button>
+        <button class="btn btn-primary" type="button" id="approvalRejectConfirm">确认驳回</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./approval-center-data.js"></script>
+  <script src="./approval-center.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>驾驶舱</title>
+  <link rel="stylesheet" href="../../shared/page.css">
+</head>
+<body>
+  <div class="page">
+    <div class="page-body">
+      <div class="switch-tabs" id="cockpitTabs">
+        <button class="switch-tab active" type="button" data-panel="management">经营看板</button>
+        <button class="switch-tab" type="button" data-panel="personal">个人绩效</button>
+        <button class="switch-tab" type="button" data-panel="business">业务绩效</button>
+        <button class="switch-tab" type="button" data-panel="abnormal">异常看板</button>
+        <button class="switch-tab" type="button" data-panel="tasks">我的任务</button>
+      </div>
+
+      <section class="cockpit-panel" data-panel="management">
+        <div class="metric-strip" id="managementMetrics"></div>
+
+        <section class="surface">
+          <div class="surface-header">
+            <div>
+              <div class="surface-title">全局态势</div>
+              <div class="surface-subtitle">用于承接异常主状态、闭环效率和审批待办的总览表达。</div>
+            </div>
+          </div>
+          <div class="surface-body">
+            <div class="stack-list" id="overviewList"></div>
+          </div>
+        </section>
+
+        <section class="surface" style="margin-top: 20px;">
+          <div class="surface-header">
+            <div>
+              <div class="surface-title">本周提醒</div>
+              <div class="surface-subtitle">先保留规范化看板结构，后续再根据真实截图继续校正信息布局。</div>
+            </div>
+          </div>
+          <div class="surface-body">
+            <div class="stack-list" id="alertList"></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="cockpit-panel" data-panel="personal" style="display:none;">
+        <div class="metric-strip" id="personalMetrics"></div>
+        <section class="surface">
+          <div class="surface-header">
+            <div>
+              <div class="surface-title">我的工作队列</div>
+              <div class="surface-subtitle">原型阶段先保留个人待办、负责项和闭环进度的承载位。</div>
+            </div>
+          </div>
+          <div class="surface-body">
+            <div class="stack-list" id="personalQueue"></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="cockpit-panel" data-panel="business" style="display:none;">
+        <div class="metric-strip" id="businessMetrics"></div>
+        <section class="surface">
+          <div class="surface-header">
+            <div>
+              <div class="surface-title">模块推进重点</div>
+              <div class="surface-subtitle">当前聚焦正式模块边界，不在驾驶舱里提前发明未确认的新能力。</div>
+            </div>
+          </div>
+          <div class="surface-body">
+            <div class="stack-list" id="businessFocus"></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="cockpit-panel" data-panel="abnormal" style="display:none;">
+        <section class="surface">
+          <div class="surface-header">
+            <div>
+              <div class="surface-title">异常看板</div>
+              <div class="surface-subtitle">集中展示当前需要优先注意的异常风险与原型建设风险。</div>
+            </div>
+            <span class="tag tag-danger">高优先级</span>
+          </div>
+          <div class="surface-body">
+            <div class="stack-list" id="riskList"></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="cockpit-panel" data-panel="tasks" style="display:none;">
+        <section class="surface">
+          <div class="surface-header">
+            <div>
+              <div class="surface-title">我的任务</div>
+              <div class="surface-subtitle">统一展示当前阶段需要补齐的原型工作项。</div>
+            </div>
+            <span class="tag tag-info">Pending</span>
+          </div>
+          <div class="surface-body">
+            <div class="stack-list" id="taskList"></div>
+          </div>
+        </section>
+      </section>
+    </div>
+
+    <div class="statusbar">Cockpit / 当前固定包含：经营看板、个人绩效、业务绩效、异常看板、我的任务。</div>
+  </div>
+
+  <script src="../../shared/mock-data.js"></script>
+  <script>
+    function renderMetricCards(targetId, list) {
+      document.getElementById(targetId).innerHTML = list.map((item) => `
+        <div class="metric-panel ${item.accent === "brand" ? "brand" : ""}">
+          <div class="metric-label">${item.label}</div>
+          <div class="metric-value">${item.value}</div>
+          <div class="metric-foot">${item.foot}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderStackList(targetId, list) {
+      document.getElementById(targetId).innerHTML = list.map((item) => `
+        <div class="stack-item">
+          <div class="stack-item-row">
+            <div>
+              <div class="stack-title">${item.title}</div>
+              <div class="stack-copy">${item.copy}</div>
+            </div>
+            <div style="text-align:right;">
+              <span class="tag tag-${item.tag}">${item.badge}</span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function switchPanel(panelKey) {
+      document.querySelectorAll("#cockpitTabs .switch-tab").forEach((button) => {
+        button.classList.toggle("active", button.dataset.panel === panelKey);
+      });
+
+      document.querySelectorAll(".cockpit-panel").forEach((panel) => {
+        panel.style.display = panel.dataset.panel === panelKey ? "block" : "none";
+      });
+    }
+
+    function initCockpit() {
+      const cockpit = window.prototypeData.cockpit;
+
+      renderMetricCards("managementMetrics", cockpit.management);
+      renderMetricCards("personalMetrics", cockpit.personal);
+      renderMetricCards("businessMetrics", cockpit.business);
+
+      renderStackList("overviewList", cockpit.overview);
+      renderStackList("alertList", cockpit.alerts);
+      renderStackList("personalQueue", cockpit.personalQueue);
+      renderStackList("businessFocus", cockpit.businessFocus);
+      renderStackList("riskList", cockpit.risks);
+      renderStackList("taskList", cockpit.tasks);
+
+      document.querySelectorAll("#cockpitTabs .switch-tab").forEach((button) => {
+        button.addEventListener("click", () => switchPanel(button.dataset.panel));
+      });
+    }
+
+    initCockpit();
+  </script>
+</body>
+</html>

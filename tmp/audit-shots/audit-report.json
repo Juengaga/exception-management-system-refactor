@@ -1,0 +1,53 @@
+{
+  "base_url": "http://127.0.0.1:8123",
+  "screens": [
+    "00-shell-home.png",
+    "01-order-menu.png",
+    "02-non-order-placeholder.png",
+    "03-approval-placeholder.png",
+    "04-settings-placeholder.png",
+    "05-review-modal.png",
+    "06-more-dropdown-state.png",
+    "06-review-detail-page.png"
+  ],
+  "cockpit_title": "全局态势",
+  "menu_checks": [
+    {
+      "menu": "订单类异常",
+      "frame_title": null,
+      "surface_title": null,
+      "surface_note": "在本面板中修改字段后，静态原型会模拟生成一条异常日志留痕，同时刷新列表中的“最新更新人”。"
+    },
+    {
+      "menu": "非订单类异常",
+      "frame_title": "非订单类异常",
+      "surface_title": "模块状态",
+      "surface_note": "当前模块暂未开放具体业务操作，保留统一导航、页面骨架与异常管理工作台语义。"
+    },
+    {
+      "menu": "审批中心",
+      "frame_title": "审批中心",
+      "surface_title": "模块状态",
+      "surface_note": "当前模块暂未开放具体业务操作，保留统一导航、页面骨架与异常管理工作台语义。"
+    },
+    {
+      "menu": "系统设置",
+      "frame_title": "系统设置",
+      "surface_title": "模块状态",
+      "surface_note": "当前模块暂未开放具体业务操作，保留统一导航、页面骨架与异常管理工作台语义。"
+    }
+  ],
+  "order_exception": {
+    "header": null,
+    "has_register_button": true,
+    "has_review_primary": true,
+    "has_more_review": true
+  },
+  "review_modal_title": "复盘分析",
+  "review_sections": [],
+  "more_review_click_error": "Locator.click: Element is not visible\nCall log:\n  - waiting for locator(\"#contentFrame\").content_frame.locator(\".dropdown-holder[data-kind='more'] .dropdown-item\").filter(has_text=\"复盘分析\").first\n    - locator resolved to <button type=\"button\" class=\"dropdown-item\" data-action=\"review-detail\" data-case-id=\"CCC-EX202512100005\">复盘分析</button>\n  - attempting click action\n    - scrolling into view if needed\n",
+  "detail_page_title": "基本信息",
+  "detail_review_sections": [
+    "异常复盘"
+  ]
+}

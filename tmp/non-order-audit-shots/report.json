@@ -1,0 +1,69 @@
+{
+  "checks": [
+    {
+      "name": "list-loaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "register-button-visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "detail-log-button-hidden-before-open",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "solved-more-has-review",
+      "ok": true,
+      "detail": "['重新打开', '复盘分析', '查看日志']"
+    },
+    {
+      "name": "solved-more-has-logs",
+      "ok": true,
+      "detail": "['重新打开', '复盘分析', '查看日志']"
+    },
+    {
+      "name": "closed-more-actions",
+      "ok": true,
+      "detail": "['重新打开', '复盘分析', '查看日志']"
+    },
+    {
+      "name": "review-modal-open",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "review-next-button-visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "review-complete-button-absent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "detail-modal-open",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "detail-open-logs-visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "detail-open-add-record-visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "process-modal-open",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

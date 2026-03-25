@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>伙伴表单模板</title>
+  <link rel="stylesheet" href="../../shared/page.css">
+</head>
+<body>
+  <div class="page">
+    <div class="page-body">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">新建伙伴</h1>
+          <div class="page-subtitle">用于维护合作伙伴基础档案、服务信息与业务备注。</div>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn-secondary" href="./list.html">返回列表</a>
+          <button class="btn btn-dark" type="button">保存草稿</button>
+        </div>
+      </header>
+
+      <section class="surface">
+        <div class="surface-header">
+          <div>
+            <div class="surface-title">基本信息</div>
+            <div class="surface-subtitle">表单页不使用胶囊切换和杂乱卡片，统一按 section + 网格组织。</div>
+          </div>
+        </div>
+        <div class="surface-body">
+          <div class="form-grid">
+            <label class="form-field">
+              <span class="field-label">档案编号</span>
+              <div class="readonly-box">AUTO-240322</div>
+            </label>
+            <label class="form-field">
+              <span class="field-label"><span class="required">*</span> 伙伴名称</span>
+              <input class="field-input" placeholder="请输入伙伴名称">
+            </label>
+            <label class="form-field">
+              <span class="field-label">服务类别</span>
+              <select class="field-select">
+                <option>Forwarder</option>
+                <option>Ocean Carrier</option>
+              </select>
+            </label>
+            <label class="form-field">
+              <span class="field-label">来源渠道</span>
+              <input class="field-input" placeholder="请输入来源渠道">
+            </label>
+            <label class="form-field">
+              <span class="field-label">负责人</span>
+              <input class="field-input" placeholder="请输入负责人">
+            </label>
+            <label class="form-field">
+              <span class="field-label">当前阶段</span>
+              <select class="field-select">
+                <option>潜在 / 考察</option>
+                <option>合作供应商</option>
+              </select>
+            </label>
+            <label class="form-field wide">
+              <span class="field-label">备注说明</span>
+              <textarea class="field-textarea" placeholder="请输入业务说明和补充备注"></textarea>
+            </label>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="statusbar">伙伴表单 / 基础档案维护</div>
+  </div>
+</body>
+</html>

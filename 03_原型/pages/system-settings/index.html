@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>系统设置</title>
+  <link rel="stylesheet" href="../../shared/page.css">
+  <link rel="stylesheet" href="./system-settings.css">
+</head>
+<body>
+  <div class="page page-list page-system-settings">
+    <div class="page-body">
+      <div class="settings-workbench">
+        <aside class="settings-nav surface">
+          <div class="settings-nav-head">
+            <div class="settings-nav-kicker">System Settings</div>
+            <div class="settings-nav-title">规则与权限工作台</div>
+            <div class="settings-nav-copy">统一承接规则配置、组织权限、字典维护和 mock 调试能力。</div>
+          </div>
+          <div class="settings-nav-list" id="settingsNavList"></div>
+        </aside>
+
+        <section class="settings-main">
+          <section class="settings-hero surface">
+            <div>
+              <div class="settings-hero-kicker" id="settingsHeroKicker">Settings Overview</div>
+              <h1 class="settings-hero-title" id="settingsHeroTitle">系统设置</h1>
+              <p class="settings-hero-subtitle" id="settingsHeroSubtitle">统一维护自定义数据权限、规则配置、字典表、成员与角色。</p>
+            </div>
+            <div class="settings-hero-side">
+              <div class="settings-hero-note" id="settingsHeroNote">字典项仍以 `02_产品文档/30_字典表/` 中的 markdown 为正式来源，页面当前用于承接配置工作面的原型表达。</div>
+              <div class="page-actions">
+                <button class="btn btn-secondary" type="button" id="settingsRefresh">刷新视图</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="metric-strip settings-metrics" id="settingsMetricStrip"></section>
+
+          <section class="surface settings-surface">
+            <div class="surface-header">
+              <div>
+                <div class="surface-title" id="settingsSectionTitle">自定义数据权限</div>
+                <div class="surface-subtitle" id="settingsSectionSubtitle">为角色原有数据权限补充临时或定向授权，最终可见范围取并集。</div>
+              </div>
+              <div class="page-actions" id="settingsHeaderActions"></div>
+            </div>
+
+            <div class="surface-body settings-surface-body">
+              <div class="surface-note" id="settingsSectionNote"></div>
+
+              <div class="filter-shell" id="settingsFilterShell">
+                <div class="filter-shell-head">
+                  <div class="filter-shell-title">筛选条件</div>
+                  <div class="filter-shell-actions">
+                    <button class="btn btn-secondary" type="button" id="settingsResetFilters">重置</button>
+                    <button class="btn btn-ghost" type="button" id="settingsToggleFilters">收起筛选</button>
+                  </div>
+                </div>
+                <div class="filter-shell-body">
+                  <div class="filter-grid" id="settingsFilterGrid"></div>
+                </div>
+              </div>
+
+              <div class="settings-content" id="settingsContent"></div>
+            </div>
+          </section>
+        </section>
+      </div>
+    </div>
+    <div class="statusbar" id="settingsStatusbar">系统设置 / 当前为静态原型工作台，规则引擎、组织架构、外部同步与权限拦截均按 mock 结果演示。</div>
+  </div>
+
+  <div class="modal-backdrop" id="settingsEditorModal">
+    <div class="modal-dialog lg settings-modal-dialog">
+      <div class="modal-header modal-header-compact">
+        <div>
+          <div class="modal-title" id="settingsEditorTitle">创建配置</div>
+          <div class="modal-subtitle" id="settingsEditorSubtitle">按当前模块要求填写配置项并保存。</div>
+        </div>
+        <button class="modal-close" type="button" data-close-modal="settingsEditorModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-editor-form" id="settingsEditorBody"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" type="button" data-close-modal="settingsEditorModal">取消</button>
+        <button class="btn btn-primary" type="button" id="settingsEditorSave">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop layer-top" id="settingsDeleteModal">
+    <div class="modal-dialog" style="width:min(640px, calc(100vw - 48px));">
+      <div class="modal-header modal-header-compact">
+        <div>
+          <div class="modal-title">删除确认</div>
+          <div class="modal-subtitle">删除后将影响后续规则命中、权限查询或页面演示结果。</div>
+        </div>
+        <button class="modal-close" type="button" data-close-modal="settingsDeleteModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="readonly-hint" id="settingsDeleteMessage" style="min-height:96px;"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" type="button" data-close-modal="settingsDeleteModal">取消</button>
+        <button class="btn btn-primary" type="button" id="settingsDeleteConfirm">确认删除</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./system-settings-data.js"></script>
+  <script src="./system-settings.js"></script>
+</body>
+</html>

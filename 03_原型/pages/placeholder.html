@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>模块占位页</title>
+  <link rel="stylesheet" href="../shared/page.css">
+</head>
+<body>
+  <div class="page">
+    <div class="page-body">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title" id="viewTitle">模块占位页</h1>
+          <div class="page-subtitle" id="viewSubtitle">当前模块已接入异常管理系统统一工作台，后续补充真实业务内容。</div>
+        </div>
+      </header>
+
+      <section class="surface">
+        <div class="surface-header">
+          <div>
+            <div class="surface-title">模块状态</div>
+            <div class="surface-subtitle">当前保留统一工作面结构，等待补充真实业务视图。</div>
+          </div>
+        </div>
+        <div class="surface-body">
+          <div class="surface-note">
+            当前模块暂未开放具体业务操作，保留统一导航、页面骨架与异常管理工作台语义。
+          </div>
+          <div class="stack-list">
+            <div class="stack-item">
+              <div class="stack-title">1. 壳层已接入</div>
+              <div class="stack-copy">菜单、顶栏、账号入口与工作区结构已经接入当前工作台。</div>
+            </div>
+            <div class="stack-item">
+              <div class="stack-title">2. 路由已可达</div>
+              <div class="stack-copy">当前模块已经挂载到导航入口，可直接承接后续页面扩展。</div>
+            </div>
+            <div class="stack-item">
+              <div class="stack-title">3. 后续补充业务内容</div>
+              <div class="stack-copy">后续优先补充列表、详情、弹窗或审批视图，并继续沿用当前原型语言。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="statusbar">模块占位 / 统一工作台结构已保留</div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const moduleName = params.get("module") || "未命名模块";
+    const viewName = params.get("view") || "模块概览";
+    document.getElementById("viewTitle").textContent = viewName;
+    document.getElementById("viewSubtitle").textContent = `${moduleName} 已接入异常管理系统统一工作台，后续补充真实业务页面。`;
+  </script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>订单类异常详情</title>
+  <link rel="stylesheet" href="../../shared/page.css">
+  <link rel="stylesheet" href="./order-exception.css">
+</head>
+<body>
+  <div class="page page-order-exception">
+    <div class="page-body">
+      <div class="detail-shell">
+        <div class="detail-topbar">
+          <div>
+            <a class="back-link" href="./index.html">← 返回列表</a>
+            <div class="page-meta" id="detailMeta"></div>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-secondary" type="button">异常日志</button>
+            <button class="btn btn-primary" type="button">重新打开</button>
+          </div>
+        </div>
+
+        <div class="detail-tabbar">
+          <a class="detail-tab active" href="#detailBasicSection" data-target="basic">基本信息</a>
+          <a class="detail-tab" href="#detailOrderSection" data-target="order">订单信息</a>
+          <a class="detail-tab" href="#detailHandlingSection" data-target="handling">问题处理</a>
+          <a class="detail-tab" href="#detailReviewSection" data-target="review">异常复盘</a>
+        </div>
+
+        <div class="detail-grid">
+          <div class="detail-stack">
+            <section class="dialog-section" id="detailBasicSection">
+              <div class="dialog-section-head">
+                <div>
+                  <h3 class="dialog-section-title">基本信息</h3>
+                  <div class="dialog-section-subtitle">详情页继续沿用统一工作台语言，不再参考旧低代码页头。</div>
+                </div>
+              </div>
+              <div class="info-list" id="detailBasic"></div>
+            </section>
+
+            <section class="dialog-section" id="detailOrderSection">
+              <div class="dialog-section-head">
+                <div>
+                  <h3 class="dialog-section-title">订单信息</h3>
+                  <div class="dialog-section-subtitle">承接订单类异常特有字段，包括业务号、订舱号、客户与供应商信息。</div>
+                </div>
+              </div>
+              <div class="info-list" id="detailOrder"></div>
+            </section>
+          </div>
+
+          <div class="detail-stack">
+            <section class="dialog-section" id="detailHandlingSection">
+              <div class="dialog-section-head">
+                <div>
+                  <h3 class="dialog-section-title">问题处理</h3>
+                  <div class="dialog-section-subtitle">处置人已按多选模式展示，后续可继续承接权限移除和快捷编辑。</div>
+                </div>
+              </div>
+              <div class="info-list" id="detailHandling"></div>
+            </section>
+
+            <section class="dialog-section" id="detailReviewSection">
+              <div class="dialog-section-head">
+                <div>
+                  <h3 class="dialog-section-title">异常复盘</h3>
+                  <div class="dialog-section-subtitle">详情页按复盘第一页的表格式结构只读展示案件元数据、案件摘要、相关方与时间线。</div>
+                </div>
+              </div>
+              <div class="surface-note" id="detailReviewNote"></div>
+
+              <section class="review-sheet-block review-sheet-block-readonly">
+                <h4 class="review-sheet-subtitle">第一部分：案件元数据</h4>
+                <table class="review-sheet-table">
+                  <thead>
+                    <tr>
+                      <th style="width:20%;">字段名称</th>
+                      <th style="width:37%;">填写内容 / 选项规范（下拉菜单）</th>
+                      <th>填写范例 / 说明</th>
+                    </tr>
+                  </thead>
+                  <tbody id="detailReviewMetaBody"></tbody>
+                </table>
+              </section>
+
+              <section class="review-sheet-block review-sheet-block-readonly">
+                <h4 class="review-sheet-subtitle">第二部分：案件摘要</h4>
+                <table class="review-sheet-table">
+                  <thead>
+                    <tr>
+                      <th style="width:20%;">项目</th>
+                      <th style="width:37%;">内容</th>
+                      <th>填写范例 / 说明</th>
+                    </tr>
+                  </thead>
+                  <tbody id="detailReviewSummaryBody"></tbody>
+                </table>
+              </section>
+
+              <section class="review-sheet-block review-sheet-block-readonly">
+                <h4 class="review-sheet-subtitle">第三部分：案件相关方与法律关系图谱</h4>
+                <div class="table-scroll">
+                  <table class="review-grid-table review-grid-table-readonly">
+                    <thead>
+                      <tr>
+                        <th style="width:14%;">实体名称</th>
+                        <th style="width:12%;">角色类型</th>
+                        <th style="width:12%;">关键联系人</th>
+                        <th style="width:14%;">联系方式(电话/邮箱)</th>
+                        <th>在案件链行为/过失</th>
+                        <th style="width:12%;">是否为我方直接合作方</th>
+                        <th style="width:12%;">关联依据/备注</th>
+                      </tr>
+                    </thead>
+                    <tbody id="detailReviewStakeholderBody"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="review-sheet-block review-sheet-block-readonly">
+                <h4 class="review-sheet-subtitle">第四部分：时间线与证据链</h4>
+                <div class="table-scroll">
+                  <table class="review-grid-table review-grid-table-readonly">
+                    <thead>
+                      <tr>
+                        <th style="width:6%;">序号</th>
+                        <th style="width:16%;">日期时间(含时区)</th>
+                        <th>事件/行为描述（动作主体->动作->客体）</th>
+                        <th style="width:10%;">证据类型</th>
+                        <th style="width:11%;">证据ID</th>
+                        <th style="width:12%;">文件名</th>
+                        <th style="width:12%;">备注</th>
+                      </tr>
+                    </thead>
+                    <tbody id="detailReviewTimelineBody"></tbody>
+                  </table>
+                </div>
+              </section>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="statusbar">订单类异常 / 详情页由列表行双击进入，用于承接问题处理、异常解决、异常复盘的只读查看。</div>
+  </div>
+
+  <script src="./order-exception-data.js"></script>
+  <script src="./order-exception.js"></script>
+</body>
+</html>

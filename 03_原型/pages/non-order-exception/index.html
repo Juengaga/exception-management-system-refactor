@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>非订单类异常</title>
+  <link rel="stylesheet" href="../../shared/page.css">
+  <link rel="stylesheet" href="./non-order-exception.css">
+</head>
+<body>
+  <div class="page page-list page-non-order-exception">
+    <div class="page-body">
+      <div class="module-shell">
+        <div class="module-tabs" id="listTabs">
+          <button class="module-tab active" type="button" data-tab="all">全部</button>
+          <button class="module-tab" type="button" data-tab="todo">待我处理</button>
+          <button class="module-tab" type="button" data-tab="owner">我负责的</button>
+          <button class="module-tab" type="button" data-tab="watch">我关注的</button>
+        </div>
+
+        <section class="filter-shell">
+          <div class="filter-shell-head">
+            <div class="filter-shell-title">非订单类异常</div>
+            <div class="filter-shell-actions">
+              <button class="btn btn-primary" type="button" data-open-modal="registerModal">登记异常</button>
+              <button class="btn btn-secondary" type="button">导出</button>
+              <button class="btn btn-secondary" type="button" id="refreshList">刷新</button>
+              <button class="btn btn-ghost" type="button" id="toggleFilter">收起筛选</button>
+            </div>
+          </div>
+          <div class="filter-shell-body">
+            <div class="order-filter-grid">
+              <div class="field-item">
+                <div class="field-label-row"><label class="field-label">异常类型</label><span class="field-tip">包含</span></div>
+                <select class="field-select" id="filterType"></select>
+              </div>
+              <div class="field-item">
+                <div class="field-label-row"><label class="field-label">异常状态</label><span class="field-tip">包含</span></div>
+                <select class="field-select"><option>全部状态</option><option>待处理</option><option>处理中</option><option>已解决</option><option>已关闭</option></select>
+              </div>
+              <div class="field-item">
+                <div class="field-label-row"><label class="field-label">异常等级</label><span class="field-tip">包含</span></div>
+                <select class="field-select" id="filterLevel"></select>
+              </div>
+              <div class="field-item">
+                <div class="field-label-row"><label class="field-label">关联编号</label><span class="field-tip">包含</span></div>
+                <input class="field-input" placeholder="请输入关联编号">
+              </div>
+              <div class="field-item">
+                <div class="field-label-row"><label class="field-label">处置人</label><span class="field-tip">包含</span></div>
+                <input class="field-input" placeholder="可按姓名检索">
+              </div>
+
+              <div class="field-item">
+                <div class="field-label-row"><label class="field-label">责任人</label><span class="field-tip">包含</span></div>
+                <input class="field-input" placeholder="请输入责任人">
+              </div>
+              <div class="field-item">
+                <div class="field-label-row"><label class="field-label">关注人</label><span class="field-tip">包含</span></div>
+                <input class="field-input" placeholder="请输入关注人">
+              </div>
+              <div class="field-item">
+                <div class="field-label-row"><label class="field-label">异常ID</label><span class="field-tip">包含</span></div>
+                <input class="field-input" placeholder="请输入异常ID">
+              </div>
+              <div class="field-item">
+                <div class="field-label-row"><label class="field-label">业务类型</label><span class="field-tip">包含</span></div>
+                <select class="field-select" id="filterBusinessType"></select>
+              </div>
+              <div class="field-item">
+                <div class="field-label-row"><label class="field-label">异常环节</label><span class="field-tip">包含</span></div>
+                <select class="field-select" id="filterStage"></select>
+              </div>
+
+              <div class="field-item">
+                <div class="field-label-row"><label class="field-label">是否冷处理</label><span class="field-tip">组合筛选</span></div>
+                <select class="field-select"><option>全部</option><option>是</option><option>否</option></select>
+              </div>
+              <div class="field-item" style="grid-column:span 2;">
+                <div class="field-label-row"><label class="field-label">异常名称</label><span class="field-tip">包含</span></div>
+                <input class="field-input" placeholder="请输入异常名称">
+              </div>
+              <div class="field-item" style="grid-column:span 2; align-self:end;">
+                <div class="page-actions" style="justify-content:flex-end;">
+                  <button class="btn btn-secondary" type="button">重置</button>
+                  <button class="btn btn-primary" type="button">查询</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="table-panel-clean">
+          <div class="table-scroll">
+            <table class="record-table wide">
+              <thead>
+                <tr>
+                  <th style="width:44px;"><span class="row-check"></span></th>
+                  <th style="width:180px;">异常ID</th>
+                  <th style="width:220px;">异常概述(15字内)</th>
+                  <th style="width:140px;">异常状态</th>
+                  <th style="width:110px;">异常等级</th>
+                  <th style="width:120px;">异常类型</th>
+                  <th style="width:100px;">业务类型</th>
+                  <th style="width:140px;">关联编号</th>
+                  <th style="width:180px;">处置人</th>
+                  <th style="width:120px;">责任人</th>
+                  <th style="width:180px;">关注人</th>
+                  <th style="width:120px;">最新更新人</th>
+                  <th class="sticky-action-header" style="width:340px;">操作</th>
+                </tr>
+              </thead>
+              <tbody id="caseTableBody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <div class="table-summary">1 - 5 / 5</div>
+            <div class="pagination">
+              <button class="page-arrow" type="button">←</button>
+              <button class="page-pill active" type="button">1</button>
+              <button class="page-arrow" type="button">→</button>
+            </div>
+            <div class="page-size-picker">
+              <button class="page-size-trigger" type="button">10 / page <span class="page-size-caret">▾</span></button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="statusbar">非订单类异常 / 列表入口页已接入：登记异常、过程登记、冷处理/唤醒、复盘分析、异常日志、详情。</div>
+  </div>
+
+  <div class="modal-backdrop" id="registerModal">
+    <div class="modal-dialog">
+      <div class="modal-header modal-header-compact">
+        <div>
+          <div class="modal-title">登记异常</div>
+          <div class="modal-subtitle">用于新建非订单类异常，后续进入统一异常处理流程。</div>
+        </div>
+        <button class="modal-close" type="button" data-close-modal="registerModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="dialog-body">
+          <section class="dialog-section">
+            <div class="dialog-section-head">
+              <div>
+                <h3 class="dialog-section-title">基本信息</h3>
+                <div class="dialog-section-subtitle">截图形态只作弱参考，字段与规则仍以当前 PRD 为准。</div>
+              </div>
+              <div class="badge-list"><span class="badge-soft">来源：本系统创建</span><span class="badge-soft">状态：待处理</span></div>
+            </div>
+            <div class="dialog-grid">
+              <div class="field-item"><label class="field-label">业务类型 <span class="required">*</span></label><select class="field-select" id="registerBusinessType"></select></div>
+              <div class="field-item"><label class="field-label">异常环节 <span class="required">*</span></label><select class="field-select" id="registerStage"></select></div>
+              <div class="field-item"><label class="field-label">异常概述(15字内) <span class="required">*</span></label><input class="field-input" value="重点客户投诉升级"></div>
+              <div class="field-item"><label class="field-label">异常类型 <span class="required">*</span></label><select class="field-select" id="registerType"></select></div>
+              <div class="field-item" style="grid-column:span 2;"><label class="field-label">典型异常原因</label><select class="field-select"><option>投诉升级</option><option>账单争议</option><option>审批卡点</option><option>接口故障</option><option>其他</option></select></div>
+              <div class="field-item"><label class="field-label">标签</label><input class="field-input" value="重点客户 / 服务恢复"></div>
+              <div class="field-item"><label class="field-label">异常等级 <span class="required">*</span></label><div class="readonly-hint">命中自动定级规则：一级（当前只读）</div></div>
+              <div class="field-item"><label class="field-label">异常产生时间</label><input class="field-input" value="2026-03-25 10:20:58"></div>
+              <div class="field-item"><label class="field-label">目标解决时间</label><input class="field-input" value="2026-03-27 18:00"></div>
+              <div class="field-item" style="grid-column:1 / -1;"><label class="field-label">异常现象简述</label><textarea class="field-textarea" style="min-height:96px;">客户对服务恢复时效不满，已升级到管理层协调，当前需快速给出明确恢复计划。</textarea></div>
+            </div>
+          </section>
+
+          <section class="dialog-section">
+            <div class="dialog-section-head"><div><h3 class="dialog-section-title">对象信息</h3><div class="dialog-section-subtitle">非订单类异常当前先承接影响对象、关联线索与影响范围等共性字段。</div></div></div>
+            <div class="dialog-grid">
+              <div class="field-item"><label class="field-label">关联编号</label><input class="field-input" value="CLUE-20260325-01"></div>
+              <div class="field-item"><label class="field-label">关联线索</label><input class="field-input" value="CASE-CUST-8891"></div>
+              <div class="field-item"><label class="field-label">关联对象</label><input class="field-input" value="重点客户投诉单"></div>
+              <div class="field-item"><label class="field-label">影响范围</label><input class="field-input" value="影响华东区域客户回访排期"></div>
+              <div class="field-item"><label class="field-label">影响客户名称</label><input class="field-input" value="华东连锁零售"></div>
+              <div class="field-item"><label class="field-label">客户等级</label><select class="field-select"><option>A</option><option>B</option><option>C</option></select></div>
+              <div class="field-item"><label class="field-label">关联对象名称</label><input class="field-input" value="客服一组"></div>
+              <div class="field-item"><label class="field-label">预计影响金额（CNY）</label><input class="field-input" value="50000"></div>
+            </div>
+          </section>
+
+          <section class="dialog-section">
+            <div class="dialog-section-head"><div><h3 class="dialog-section-title">问题处理</h3><div class="dialog-section-subtitle">处置人已按新版本能力升级为多选，原型阶段只做静态展示。</div></div></div>
+            <div class="dialog-grid">
+              <div class="field-item"><label class="field-label">处置人 <span class="required">*</span></label><input class="field-input" value="Lara, 张佳佳"></div>
+              <div class="field-item"><label class="field-label">负责人</label><input class="field-input" value="Lara"></div>
+              <div class="field-item"><label class="field-label">关注人</label><input class="field-input" value="周映旭, 李佳龙"></div>
+              <div class="field-item"><label class="field-label">过失责任方</label><input class="field-input" value="客户 / 资料提供方"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-secondary" type="button" data-close-modal="registerModal">取消</button><button class="btn btn-primary" type="button" data-close-modal="registerModal">确定</button></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-dialog detail-panel-dialog">
+      <div class="modal-header detail-panel-header">
+        <div class="detail-panel-title-wrap">
+          <div class="modal-title">异常详情</div>
+        </div>
+        <div class="detail-panel-nav">
+          <button class="btn btn-secondary detail-nav-btn" id="detailPrevCase" type="button">上一个</button>
+          <div class="detail-panel-index" id="detailPanelIndex">1 / 1</div>
+          <button class="btn btn-secondary detail-nav-btn" id="detailNextCase" type="button">下一个</button>
+          <button class="detail-icon-btn" id="detailRefreshCase" type="button" title="刷新当前详情">↻</button>
+          <button class="modal-close" type="button" data-close-modal="detailModal">✕</button>
+        </div>
+      </div>
+      <div class="modal-body detail-panel-body">
+        <div class="detail-editor-shell">
+          <section class="detail-editor-section">
+            <h3 class="detail-editor-title">基本信息</h3>
+            <div class="detail-editor-grid">
+              <div class="field-item">
+                <label class="field-label">异常类型 <span class="required">*</span></label>
+                <select class="field-select" id="detailAbnormalType"></select>
+              </div>
+              <div class="field-item">
+                <label class="field-label">业务类型 <span class="required">*</span></label>
+                <select class="field-select" id="detailBusinessType"></select>
+              </div>
+              <div class="field-item">
+                <label class="field-label">异常环节 <span class="required">*</span></label>
+                <select class="field-select" id="detailAbnormalStage"></select>
+              </div>
+              <div class="field-item">
+                <label class="field-label">异常概述(15字内) <span class="required">*</span></label>
+                <input class="field-input" id="detailTitle" maxlength="15">
+              </div>
+              <div class="field-item wide-2">
+                <label class="field-label">典型异常原因</label>
+                <input class="field-input" id="detailTypicalReason" placeholder="请输入或模拟选择典型异常原因">
+              </div>
+              <div class="field-item">
+                <label class="field-label">标签</label>
+                <input class="field-input" id="detailTags" placeholder="无">
+              </div>
+              <div class="field-item">
+                <label class="field-label">异常等级 <span class="required">*</span></label>
+                <div class="detail-level-box"><span class="level-tag" id="detailLevelBadge">一级</span></div>
+              </div>
+              <div class="field-item">
+                <label class="field-label">上报方式</label>
+                <input class="field-input" id="detailReportMethod">
+              </div>
+              <div class="field-item">
+                <label class="field-label">异常产生时间</label>
+                <input class="field-input" id="detailOccurredAt">
+              </div>
+              <div class="field-item">
+                <label class="field-label">目标解决时间</label>
+                <input class="field-input" id="detailTargetResolveAt" placeholder="无">
+              </div>
+              <div class="field-item wide-4">
+                <label class="field-label">异常现象简述</label>
+                <textarea class="field-textarea detail-panel-textarea" id="detailPhenomenon" placeholder="无"></textarea>
+              </div>
+            </div>
+          </section>
+
+          <section class="detail-editor-section">
+            <h3 class="detail-editor-title">对象信息</h3>
+            <div class="detail-editor-grid">
+              <div class="field-item"><label class="field-label">关联编号</label><input class="field-input" id="detailBusinessNo" placeholder="无"></div>
+              <div class="field-item"><label class="field-label">关联线索</label><input class="field-input" id="detailBookingNo" placeholder="无"></div>
+              <div class="field-item"><label class="field-label">关联对象</label><input class="field-input" id="detailReferenceNo" placeholder="无"></div>
+              <div class="field-item"><label class="field-label">影响范围</label><input class="field-input" id="detailBlNo" placeholder="无"></div>
+              <div class="field-item"><label class="field-label">影响客户名称</label><input class="field-input" id="detailCustomer" placeholder="无"></div>
+              <div class="field-item"><label class="field-label">客户等级</label><select class="field-select" id="detailCustomerLevel"><option value="">无</option><option>A</option><option>B</option><option>C</option></select></div>
+              <div class="field-item"><label class="field-label">关联对象名称</label><input class="field-input" id="detailSupplier" placeholder="无"></div>
+              <div class="field-item"><label class="field-label">预计影响金额（CNY）</label><input class="field-input" id="detailImpactAmount" placeholder="0"></div>
+            </div>
+          </section>
+
+          <section class="detail-editor-section">
+            <div class="detail-editor-tabbar" id="detailPanelTabs">
+              <button class="detail-editor-tab active" type="button" data-detail-panel="handling">问题处理</button>
+              <button class="detail-editor-tab" type="button" data-detail-panel="records">处置记录</button>
+            </div>
+
+            <div class="detail-editor-pane active" data-detail-pane="handling">
+              <div class="detail-editor-grid">
+                <div class="field-item">
+                  <label class="field-label">处置人 <span class="required">*</span></label>
+                  <input class="field-input" id="detailHandlers" placeholder="多人请用逗号分隔">
+                </div>
+                <div class="field-item">
+                  <label class="field-label">负责人</label>
+                  <input class="field-input" id="detailOwner" placeholder="无">
+                </div>
+                <div class="field-item">
+                  <label class="field-label">关注人</label>
+                  <input class="field-input" id="detailWatchers" placeholder="多人请用逗号分隔">
+                </div>
+                <div class="field-item">
+                  <label class="field-label">过失责任方</label>
+                  <input class="field-input" id="detailLiableParty" placeholder="无">
+                </div>
+                <div class="field-item">
+                  <label class="field-label">异常状态</label>
+                  <input class="field-input" id="detailStatusText" readonly>
+                </div>
+                <div class="field-item">
+                  <label class="field-label">关闭时间</label>
+                  <input class="field-input" id="detailClosedAt" readonly>
+                </div>
+                <div class="field-item">
+                  <label class="field-label">创建人</label>
+                  <input class="field-input" id="detailCreator" readonly>
+                </div>
+                <div class="field-item">
+                  <label class="field-label">创建时间</label>
+                  <input class="field-input" id="detailCreatedAt" readonly>
+                </div>
+                <div class="field-item wide-2">
+                  <label class="field-label">最新更新人</label>
+                  <input class="field-input" id="detailLatestUpdater" readonly>
+                </div>
+                <div class="field-item wide-2">
+                  <div class="surface-note detail-panel-note">在本面板中修改字段后，静态原型会模拟生成一条异常日志留痕，同时刷新列表中的“最新更新人”。</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-editor-pane" data-detail-pane="records">
+              <div class="detail-process-head">
+                <div class="dialog-section-subtitle">这里集中查看处置记录；如需核对生命周期留痕，可直接打开异常日志。</div>
+                <div class="page-actions">
+                  <button class="btn btn-secondary" type="button" id="detailOpenLogs">异常日志</button>
+                  <button class="btn btn-primary" type="button" id="detailOpenAddRecord">新增处置记录</button>
+                </div>
+              </div>
+              <div class="table-scroll">
+                <table class="process-table detail-process-table">
+                  <thead><tr><th style="width:120px;">处置人</th><th>处置记录</th><th style="width:160px;">处置时间</th><th style="width:140px;">附件</th><th style="width:120px;">操作</th></tr></thead>
+                  <tbody id="detailProcessTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="modal-footer detail-panel-footer">
+        <button class="btn btn-secondary" type="button" data-close-modal="detailModal">取消</button>
+        <button class="btn btn-primary" type="button" id="detailSaveChanges">保存变更</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="processModal">
+    <div class="modal-dialog lg">
+      <div class="modal-header modal-header-compact">
+        <div><div class="modal-title">处置过程登记</div><div class="modal-subtitle">用于查看历史处置记录并新增处置记录。</div></div>
+        <button class="modal-close" type="button" data-close-modal="processModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="process-layout">
+          <div class="process-meta" id="processMeta"></div>
+          <section class="dialog-section">
+            <div class="dialog-section-head">
+              <div><h3 class="dialog-section-title">处置记录明细</h3><div class="dialog-section-subtitle">新增完成后自动补充到表格顶部，静态原型中用示例数据演示。</div></div>
+              <button class="btn btn-primary" type="button" data-open-modal="addRecordModal">新增处置记录</button>
+            </div>
+            <div class="table-scroll">
+              <table class="process-table">
+                <thead><tr><th style="width:120px;">处置人</th><th>处置记录</th><th style="width:160px;">处置时间</th><th style="width:140px;">附件</th><th style="width:120px;">操作</th></tr></thead>
+                <tbody id="processTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop layer-top" id="addRecordModal">
+    <div class="modal-dialog lg" style="width:min(980px, calc(100vw - 56px));">
+      <div class="modal-header modal-header-compact">
+        <div><div class="modal-title" id="recordModalTitle">新增处置记录</div><div class="modal-subtitle" id="recordModalSubtitle">用于补充本次处置动作，不允许删除历史，仅允许新增和编辑留痕。</div></div>
+        <button class="modal-close" type="button" data-close-modal="addRecordModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="dialog-body">
+          <div class="dialog-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+            <div class="field-item"><label class="field-label">处置人 <span class="required">*</span></label><input class="field-input" id="recordHandlerInput" value="Lara（张佳佳）"></div>
+            <div class="field-item"><label class="field-label">处置时间 <span class="required">*</span></label><input class="field-input" id="recordTimeInput" value="2026-03-25 10:24"></div>
+          </div>
+          <div class="field-item">
+            <label class="field-label">处置记录 <span class="required">*</span></label>
+            <div class="editor-shell">
+              <div class="editor-toolbar"><button class="editor-tool" type="button">↶</button><button class="editor-tool" type="button">↷</button><button class="editor-tool active" type="button">A</button><button class="editor-tool" type="button">🖊</button><button class="editor-tool" type="button">🖼</button><button class="editor-tool" type="button">B</button><button class="editor-tool" type="button">I</button><button class="editor-tool" type="button">U</button><button class="editor-tool" type="button">❞</button></div>
+              <textarea class="field-textarea editor-textarea" id="recordContentInput" placeholder="请填写本次处置动作、反馈结果和后续安排。"></textarea>
+              <div class="editor-footer"><button class="btn btn-secondary" type="button" data-close-modal="addRecordModal">取消</button><button class="btn btn-primary" type="button" id="saveRecord">确定</button></div>
+            </div>
+          </div>
+          <div class="field-item"><label class="field-label">附件</label><input class="field-input" id="recordAttachmentInput" value="-"></div>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between;"><label style="display:flex; align-items:center; gap:8px; color:var(--text-secondary);"><input type="checkbox"> 继续创建下一个</label><button class="btn btn-primary" type="button" id="saveRecordBottom">确定</button></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="coldModal">
+    <div class="modal-dialog" style="width:min(960px, calc(100vw - 56px));">
+      <div class="modal-header modal-header-compact">
+        <div><div class="modal-title">冷处理</div><div class="modal-subtitle">冷处理不改变主状态，但会暂停超时提醒与推动状态的关键动作。</div></div>
+        <button class="modal-close" type="button" data-close-modal="coldModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="dialog-grid" style="grid-template-columns:1fr;">
+          <div class="field-item"><label class="field-label">冷处理原因 <span class="required">*</span></label><textarea class="field-textarea" style="min-height:120px;">等待客户确认改港方案，当前不宜继续推进解决动作。</textarea></div>
+          <div class="field-item"><label class="field-label">预计恢复时间 <span class="required">*</span></label><input class="field-input" value="2026-03-27 18:00"></div>
+        </div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-secondary" type="button" data-close-modal="coldModal">取消</button><button class="btn btn-primary" type="button" data-close-modal="coldModal">确定</button></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="wakeModal">
+    <div class="modal-dialog" style="width:min(760px, calc(100vw - 56px));">
+      <div class="modal-header modal-header-compact"><div><div class="modal-title">唤醒确认</div></div><button class="modal-close" type="button" data-close-modal="wakeModal">✕</button></div>
+      <div class="modal-body"><div class="dialog-section" style="background:var(--bg-muted);"><div id="wakeMessage" style="font-size:20px; line-height:34px; text-align:center; padding:28px 10px;">确认要唤醒该异常吗？唤醒后，异常将恢复到冷处理前状态，系统将立即恢复超时计时与消息提醒。是否继续？</div><div style="margin-top:8px; text-align:center; color:var(--text-secondary);">当前恢复目标状态：<strong id="wakePreviousStatus">冷处理前状态</strong></div></div></div>
+      <div class="modal-footer"><button class="btn btn-secondary" type="button" data-close-modal="wakeModal">取消</button><button class="btn btn-primary" type="button" data-close-modal="wakeModal">确定</button></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="resolveModal">
+    <div class="modal-dialog" style="width:min(760px, calc(100vw - 56px));">
+      <div class="modal-header modal-header-compact"><div><div class="modal-title">异常已解决确认</div></div><button class="modal-close" type="button" data-close-modal="resolveModal">✕</button></div>
+      <div class="modal-body"><div class="dialog-section"><div style="font-size:18px; line-height:30px; margin-bottom:16px;">请确认是否将本异常标记为“已解决”？操作后异常状态将变为“已解决”，如需继续补充复盘或关闭操作，请在后续流程中进行。</div><div class="field-item"><label class="field-label">最终解决方案</label><textarea class="field-textarea" style="min-height:120px;">已补齐缺失资料并同步客户确认最终清关方案，当前可按新方案继续推进。</textarea></div></div></div>
+      <div class="modal-footer"><button class="btn btn-secondary" type="button" data-close-modal="resolveModal">取消</button><button class="btn btn-primary" type="button" data-close-modal="resolveModal">确认</button></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="reopenModal">
+    <div class="modal-dialog" style="width:min(760px, calc(100vw - 56px));">
+      <div class="modal-header modal-header-compact">
+        <div><div class="modal-title">申请重新打开</div><div class="modal-subtitle">提交后进入审批中心的“重开审批”流程。</div></div>
+        <button class="modal-close" type="button" data-close-modal="reopenModal">✕</button>
+      </div>
+      <div class="modal-body"><div class="field-item"><label class="field-label">重开理由 <span class="required">*</span></label><textarea class="field-textarea" style="min-height:160px;">客户新增了影响范围，需要重新恢复处理中状态并补充处置记录。</textarea></div></div>
+      <div class="modal-footer"><button class="btn btn-secondary" type="button" data-close-modal="reopenModal">取消</button><button class="btn btn-primary" type="button" data-close-modal="reopenModal">提交申请</button></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="reviewModal">
+    <div class="modal-dialog review-dialog">
+      <div class="modal-header modal-header-compact">
+        <div><div class="modal-title">复盘分析</div></div>
+        <button class="modal-close" type="button" data-close-modal="reviewModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="review-form-shell">
+          <section class="review-sheet-block">
+            <h3 class="review-sheet-title">异常案件分析</h3>
+            <div class="review-guide-title">填写指引 <span class="review-guide-icon">i</span></div>
+            <div class="review-guide-topic">案件元数据</div>
+            <div class="review-guide-copy">用于快速定义案件性质、等级与流转权限。</div>
+
+            <table class="review-sheet-table">
+              <thead>
+                <tr>
+                  <th style="width:20%;">字段名称</th>
+                  <th style="width:37%;">填写内容 / 选项规范（下拉菜单）</th>
+                  <th>填写范例 / 说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="review-sheet-label">*案件标题</td>
+                  <td>
+                    <div class="review-count-field">
+                      <input class="field-input" id="reviewCaseTitle" maxlength="100" placeholder="请输入案件标题">
+                      <span class="review-char-count" id="reviewCaseTitleCount">0/100</span>
+                    </div>
+                  </td>
+                  <td>20字内写出异常的关键词，对案件命名。示例：CCC俄铁双清-莫斯科海关查验扣货异常</td>
+                </tr>
+                <tr>
+                  <td class="review-sheet-label">*涉及我方主体</td>
+                  <td><select class="field-select" id="reviewOurEntity"></select></td>
+                  <td>从总体字典表中选择主体，不在复盘页单独维护枚举。</td>
+                </tr>
+                <tr>
+                  <td class="review-sheet-label">*业务模式</td>
+                  <td><select class="field-select" id="reviewBusinessMode"></select></td>
+                  <td>示例：海运散货</td>
+                </tr>
+                <tr>
+                  <td class="review-sheet-label">*服务范围</td>
+                  <td><select class="field-select" id="reviewServiceScope"></select></td>
+                  <td>门到门、港到港...</td>
+                </tr>
+                <tr>
+                  <td class="review-sheet-label">*严重等级</td>
+                  <td><select class="field-select" id="reviewSeverityLevel"></select></td>
+                  <td>S2-严重(高额赔付/核心客户)</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="review-sheet-block">
+            <h3 class="review-sheet-subtitle">第二部分：案件摘要</h3>
+            <div class="review-guide-copy">用一句话讲清楚“现状”，请不要在这里写原因。</div>
+
+            <table class="review-sheet-table">
+              <thead>
+                <tr>
+                  <th style="width:20%;">项目</th>
+                  <th style="width:37%;">内容</th>
+                  <th>填写范例 / 说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="review-sheet-label">*关联单号</td>
+                  <td><textarea class="field-textarea review-textarea-sm" id="reviewRelatedNumbers" placeholder="关联编号/对象名称/线索编号（可换行）"></textarea></td>
+                  <td>/</td>
+                </tr>
+                <tr>
+                  <td class="review-sheet-label">*异常触发环节</td>
+                  <td><select class="field-select" id="reviewTriggerStage"></select></td>
+                  <td>/</td>
+                </tr>
+                <tr>
+                  <td class="review-sheet-label">*异常现象简述</td>
+                  <td><textarea class="field-textarea review-textarea-md" id="reviewPhenomenon"></textarea></td>
+                  <td>客观描述，描述结构“原因”->“现象”->“导致”…，控制在 50 字内。</td>
+                </tr>
+                <tr>
+                  <td class="review-sheet-label">*我司困境描述</td>
+                  <td><textarea class="field-textarea review-textarea-md" id="reviewDilemma" placeholder="请填写我司困境描述"></textarea></td>
+                  <td>/</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="review-sheet-block">
+            <h3 class="review-sheet-subtitle">第三部分：案件相关方与法律关系图谱</h3>
+            <div class="review-guide-copy">谁是谁？确保能找到具体的人。</div>
+
+            <div class="table-scroll">
+              <table class="review-grid-table">
+                <thead>
+                  <tr>
+                    <th style="width:48px;"></th>
+                    <th style="width:14%;">*实体名称</th>
+                    <th style="width:12%;">*角色类型</th>
+                    <th style="width:12%;">关键联系人</th>
+                    <th style="width:14%;">联系方式(电话/邮箱)</th>
+                    <th>在案件链行为/过失(描述这个人在案子里干了什么事)</th>
+                    <th style="width:12%;">*是否为我方直接合作方</th>
+                    <th style="width:12%;">关联依据/备注</th>
+                  </tr>
+                </thead>
+                <tbody id="reviewStakeholderBody"></tbody>
+              </table>
+            </div>
+
+            <div class="review-table-actions">
+              <button class="btn btn-primary" type="button" id="addStakeholderRow">添加</button>
+              <button class="btn btn-secondary" type="button" id="removeStakeholderRow">删除</button>
+            </div>
+          </section>
+
+          <section class="review-sheet-block">
+            <h3 class="review-sheet-subtitle">第四部分：时间线与证据链 <span class="review-guide-icon">i</span></h3>
+
+            <div class="table-scroll">
+              <table class="review-grid-table">
+                <thead>
+                  <tr>
+                    <th style="width:48px;"></th>
+                    <th style="width:6%;">序号</th>
+                    <th style="width:16%;">*日期时间(含时区)</th>
+                    <th>事件/行为描述（动作主体->动作->客体）</th>
+                    <th style="width:10%;">*证据类型</th>
+                    <th style="width:11%;">*证据ID</th>
+                    <th style="width:12%;">*文件名</th>
+                    <th style="width:12%;">备注</th>
+                  </tr>
+                </thead>
+                <tbody id="reviewTimelineBody"></tbody>
+              </table>
+            </div>
+
+            <div class="review-table-actions">
+              <button class="btn btn-primary" type="button" id="addTimelineRow">添加</button>
+              <button class="btn btn-secondary" type="button" id="removeTimelineRow">删除</button>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="modal-footer review-modal-footer"><button class="btn btn-secondary" type="button" id="reviewSaveDraft">保存草稿</button><button class="btn btn-secondary" type="button" id="reviewNextPage">下一页</button><button class="btn btn-primary" type="button" id="reviewComplete">复盘完成并关闭</button></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="logModal">
+    <div class="modal-dialog lg" style="width:min(1120px, calc(100vw - 56px));">
+      <div class="modal-header modal-header-compact"><div><div class="modal-title">异常日志</div><div class="modal-subtitle">汇总查看本异常的关键操作，日志详情支持单独展开。</div></div><button class="modal-close" type="button" data-close-modal="logModal">✕</button></div>
+      <div class="modal-body">
+        <div class="dialog-body">
+          <div class="log-summary">
+            <div class="log-card"><div class="dialog-section-subtitle">最近操作时间</div><div class="metric-value" style="font-size:24px; line-height:30px;">2026-03-25 14:05</div></div>
+            <div class="log-card"><div class="dialog-section-subtitle">关键日志条数</div><div class="metric-value" style="font-size:24px; line-height:30px;">5</div></div>
+            <div class="log-card"><div class="dialog-section-subtitle">已用于事实还原</div><div class="metric-value" style="font-size:24px; line-height:30px;">4</div></div>
+          </div>
+          <div class="table-scroll">
+            <table class="process-table">
+              <thead><tr><th style="width:180px;">操作时间</th><th style="width:120px;">操作类型</th><th style="width:140px;">操作人</th><th>变更内容</th><th style="width:100px;">操作</th></tr></thead>
+              <tbody id="logTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop layer-top" id="logDetailModal">
+    <div class="modal-dialog" style="width:min(980px, calc(100vw - 56px));">
+      <div class="modal-header modal-header-compact"><div><div class="modal-title">日志详情</div><div class="modal-subtitle">用于查看单条异常日志的完整变更内容。</div></div><button class="modal-close" type="button" data-close-modal="logDetailModal">✕</button></div>
+      <div class="modal-body">
+        <div class="dialog-section">
+          <div class="dialog-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+            <div class="field-item"><label class="field-label">操作时间</label><div class="readonly-hint" id="logDetailTime"></div></div>
+            <div class="field-item"><label class="field-label">操作类型</label><div class="readonly-hint" id="logDetailType"></div></div>
+            <div class="field-item"><label class="field-label">操作人</label><div class="readonly-hint" id="logDetailOperator"></div></div>
+            <div class="field-item" style="grid-column:1 / -1;"><label class="field-label">变更内容</label><div class="readonly-hint" id="logDetailContent" style="min-height:120px;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./non-order-exception-data.js"></script>
+  <script src="./non-order-exception.js"></script>
+</body>
+</html>

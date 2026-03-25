@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>客户目录</title>
+  <link rel="stylesheet" href="../../shared/page.css">
+</head>
+<body>
+  <div class="page page-list">
+    <div class="page-body">
+      <section class="filter-shell" id="filterShell">
+        <div class="filter-shell-head">
+          <div class="filter-shell-title">客户目录</div>
+          <div class="filter-shell-actions">
+            <button class="btn btn-primary" id="createBtn" type="button">＋ 新建</button>
+            <button class="btn btn-secondary" type="button">删除</button>
+            <button class="btn btn-secondary" type="button">导入</button>
+            <button class="btn btn-secondary" type="button">导出</button>
+            <button class="btn btn-ghost" id="toggleFilterBtn" type="button">收起</button>
+          </div>
+        </div>
+
+        <div class="filter-shell-body">
+          <div class="filter-rows">
+            <div class="filter-row filter-row-top">
+              <label class="filter-inline-item filter-item-sm">
+                <span class="filter-inline-label">档案编号</span>
+                <input id="filterId" class="field-input" type="text" placeholder="CUS-240321">
+              </label>
+              <label class="filter-inline-item filter-item-lg">
+                <span class="filter-inline-label">伙伴名称</span>
+                <input id="filterKeyword" class="field-input" type="text" placeholder="搜索供应商、资源方、合作伙伴...">
+              </label>
+              <label class="filter-inline-item filter-item-sm">
+                <span class="filter-inline-label">国家</span>
+                <select id="filterCountry" class="field-select">
+                  <option value="">全部</option>
+                  <option value="China">China</option>
+                  <option value="USA">USA</option>
+                </select>
+              </label>
+              <label class="filter-inline-item filter-item-sm">
+                <span class="filter-inline-label">负责人</span>
+                <select id="filterOwner" class="field-select">
+                  <option value="">全部</option>
+                  <option value="Tommy">Tommy</option>
+                  <option value="Linda">Linda</option>
+                  <option value="James">James</option>
+                  <option value="Sarah">Sarah</option>
+                </select>
+              </label>
+            </div>
+            <div class="filter-row filter-row-bottom">
+              <label class="filter-inline-item filter-item-sm">
+                <span class="filter-inline-label">当前阶段</span>
+                <select id="filterStage" class="field-select">
+                  <option value="">全部</option>
+                  <option value="潜在 / 考察">潜在 / 考察</option>
+                  <option value="合作供应商">合作供应商</option>
+                  <option value="战略">战略</option>
+                  <option value="黑名单">黑名单</option>
+                </select>
+              </label>
+              <label class="filter-inline-item filter-item-sm">
+                <span class="filter-inline-label">服务类别</span>
+                <select id="filterService" class="field-select">
+                  <option value="">全部</option>
+                  <option value="Forwarder">Forwarder</option>
+                  <option value="Ocean Carrier">Ocean Carrier</option>
+                  <option value="Logistics">Logistics</option>
+                  <option value="Customs Broker">Customs Broker</option>
+                </select>
+              </label>
+              <label class="filter-inline-item filter-item-lg">
+                <span class="filter-inline-label">合作标签</span>
+                <select class="field-select">
+                  <option>全部</option>
+                  <option>核心 / 年度框架</option>
+                  <option>储备 / 陆运补位</option>
+                  <option>清关 / 资质补充中</option>
+                </select>
+              </label>
+              <div class="filter-query-actions">
+                <button id="searchBtn" class="btn btn-primary" type="button">查询</button>
+                <button id="resetBtn" class="btn btn-ghost" type="button">重置</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="surface">
+        <div class="surface-body" style="padding: 0;">
+          <div class="table-scroll">
+            <table class="record-table wide">
+              <thead>
+                <tr>
+                  <th style="width: 60px;"><input type="checkbox"></th>
+                  <th>伙伴名称</th>
+                  <th>服务类别</th>
+                  <th>来源渠道</th>
+                  <th>当前阶段</th>
+                  <th>互动频率</th>
+                  <th>评估 / 标签</th>
+                  <th>负责人</th>
+                  <th>最近跟进</th>
+                  <th>最近订单</th>
+                  <th>累计订单</th>
+                  <th>累计金额</th>
+                  <th class="sticky-action-header">操作</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="table-footer">
+            <div class="table-summary" id="tableSummary">Total 4</div>
+            <div class="pagination">
+              <button class="page-arrow" id="prevPageBtn" type="button">‹</button>
+              <button class="page-pill active" id="currentPagePill" type="button">1</button>
+              <button class="page-arrow" id="nextPageBtn" type="button">›</button>
+              <div class="page-size-picker" id="pageSizePicker">
+                <button class="page-size-trigger" id="pageSizeTrigger" type="button" aria-expanded="false">
+                  <span id="pageSizeLabel">25/page</span>
+                  <span class="page-size-caret">⌃</span>
+                </button>
+                <div class="page-size-menu" id="pageSizeMenu">
+                  <button class="page-size-option" data-size="10" type="button">10/page</button>
+                  <button class="page-size-option active" data-size="25" type="button">25/page</button>
+                  <button class="page-size-option" data-size="50" type="button">50/page</button>
+                  <button class="page-size-option" data-size="100" type="button">100/page</button>
+                </div>
+              </div>
+              <span class="page-goto-label">Go to</span>
+              <input id="gotoPageInput" class="page-goto-input" type="number" min="1" value="1">
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="statusbar">客户目录 / 伙伴档案工作面</div>
+  </div>
+
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal-dialog">
+      <div class="modal-header modal-header-compact">
+        <div class="modal-title" id="editModalTitle">新建伙伴</div>
+        <button class="modal-close" type="button" data-close="editModal">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-tabs">
+          <button class="switch-tab active" type="button">概览</button>
+          <button class="switch-tab" type="button">承运信息</button>
+          <button class="switch-tab" type="button">价格与服务</button>
+          <button class="switch-tab" type="button">库存与限制</button>
+          <button class="switch-tab" type="button">关联归属</button>
+        </div>
+
+        <div class="modal-panel">
+          <h2 class="section-title">基本信息</h2>
+          <div class="form-grid">
+            <label class="form-field">
+              <span class="field-label">档案编号</span>
+              <input id="fieldId" class="field-input" readonly>
+            </label>
+            <label class="form-field">
+              <span class="field-label"><span class="required">*</span> 伙伴名称</span>
+              <input id="fieldName" class="field-input" type="text">
+            </label>
+            <label class="form-field">
+              <span class="field-label">展示副标题</span>
+              <input id="fieldSubName" class="field-input" type="text">
+            </label>
+            <label class="form-field">
+              <span class="field-label">服务类别</span>
+              <select id="fieldService" class="field-select">
+                <option>Forwarder</option>
+                <option>Ocean Carrier</option>
+                <option>Logistics</option>
+                <option>Customs Broker</option>
+              </select>
+            </label>
+            <label class="form-field">
+              <span class="field-label">来源渠道</span>
+              <input id="fieldChannel" class="field-input" type="text">
+            </label>
+            <label class="form-field">
+              <span class="field-label">当前阶段</span>
+              <select id="fieldStage" class="field-select">
+                <option>潜在 / 考察</option>
+                <option>合作供应商</option>
+                <option>战略</option>
+                <option>黑名单</option>
+              </select>
+            </label>
+            <label class="form-field">
+              <span class="field-label">互动频率</span>
+              <select id="fieldFrequency" class="field-select">
+                <option>高</option>
+                <option>中</option>
+                <option>低</option>
+              </select>
+            </label>
+            <label class="form-field">
+              <span class="field-label">负责人</span>
+              <input id="fieldOwner" class="field-input" type="text">
+            </label>
+            <label class="form-field">
+              <span class="field-label">城市</span>
+              <input id="fieldCity" class="field-input" type="text">
+            </label>
+            <label class="form-field">
+              <span class="field-label">国家</span>
+              <input id="fieldCountry" class="field-input" type="text">
+            </label>
+            <label class="form-field wide">
+              <span class="field-label">标签摘要</span>
+              <textarea id="fieldTags" class="field-textarea"></textarea>
+            </label>
+            <label class="form-field wide">
+              <span class="field-label">备注说明</span>
+              <textarea id="fieldRemarks" class="field-textarea"></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-dark" id="saveBtn" type="button">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="viewModal">
+    <div class="modal-dialog lg">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">伙伴详情</div>
+          <div class="modal-subtitle">集中查看伙伴基础档案、业务摘要与最近协同情况。</div>
+        </div>
+        <div class="modal-header-actions">
+          <button class="btn btn-secondary" id="viewEditBtn" type="button">编辑</button>
+          <button class="modal-close" type="button" data-close="viewModal">×</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="split-view">
+          <section class="modal-panel">
+            <h2 class="section-title">基础档案</h2>
+            <div class="info-list" id="infoList"></div>
+          </section>
+          <section class="modal-panel">
+            <h2 class="section-title">业务摘要</h2>
+            <div class="surface-note" id="summaryBox"></div>
+            <div class="info-list">
+              <div class="info-row"><span>最近跟进</span><strong id="detailTouch"></strong></div>
+              <div class="info-row"><span>最近订单</span><strong id="detailOrder"></strong></div>
+              <div class="info-row"><span>累计订单</span><strong id="detailOrders"></strong></div>
+              <div class="info-row"><span>累计金额</span><strong id="detailAmount"></strong></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../shared/mock-data.js"></script>
+  <script>
+    let rows = window.prototypeData.customers.map((item) => ({ ...item }));
+    let activeId = null;
+    let currentPage = 1;
+    let pageSize = 25;
+
+    const tableBody = document.getElementById("tableBody");
+    const recordBadge = document.getElementById("recordBadge");
+    const tableSummary = document.getElementById("tableSummary");
+    const editModal = document.getElementById("editModal");
+    const viewModal = document.getElementById("viewModal");
+    const filterShell = document.getElementById("filterShell");
+    const toggleFilterBtn = document.getElementById("toggleFilterBtn");
+    const currentPagePill = document.getElementById("currentPagePill");
+    const pageSizePicker = document.getElementById("pageSizePicker");
+    const pageSizeTrigger = document.getElementById("pageSizeTrigger");
+    const pageSizeLabel = document.getElementById("pageSizeLabel");
+    const pageSizeMenu = document.getElementById("pageSizeMenu");
+    const pageSizeOptions = Array.from(document.querySelectorAll(".page-size-option"));
+    const prevPageBtn = document.getElementById("prevPageBtn");
+    const nextPageBtn = document.getElementById("nextPageBtn");
+    const gotoPageInput = document.getElementById("gotoPageInput");
+
+    function formatAmount(value) {
+      return value ? `¥ ${Number(value).toLocaleString("zh-CN")}` : "-";
+    }
+
+    function stageTag(stage) {
+      if (stage === "合作供应商") return "tag-info";
+      if (stage === "战略") return "tag-warning";
+      if (stage === "黑名单") return "tag-danger";
+      return "tag-neutral";
+    }
+
+    function frequencyTag(value) {
+      if (value === "高") return "tag-success";
+      if (value === "中") return "tag-warning";
+      return "tag-neutral";
+    }
+
+    function getVisibleRows() {
+      const keyword = document.getElementById("filterKeyword").value.trim().toLowerCase();
+      const id = document.getElementById("filterId").value.trim().toLowerCase();
+      const service = document.getElementById("filterService").value;
+      const country = document.getElementById("filterCountry").value;
+      const owner = document.getElementById("filterOwner").value;
+      const stage = document.getElementById("filterStage").value;
+
+      return rows.filter((item) => {
+        const matchesId = !id || item.id.toLowerCase().includes(id);
+        const matchesKeyword = !keyword || item.name.toLowerCase().includes(keyword) || item.subName.toLowerCase().includes(keyword);
+        const matchesService = !service || item.service === service;
+        const matchesCountry = !country || item.country === country;
+        const matchesOwner = !owner || item.owner === owner;
+        const matchesStage = !stage || item.stage === stage;
+        return matchesId && matchesKeyword && matchesService && matchesCountry && matchesOwner && matchesStage;
+      });
+    }
+
+    function getPageRows(list) {
+      const start = (currentPage - 1) * pageSize;
+      return list.slice(start, start + pageSize);
+    }
+
+    function renderPagination(total) {
+      const totalPages = Math.max(1, Math.ceil(total / pageSize));
+      currentPage = Math.min(currentPage, totalPages);
+      currentPagePill.textContent = currentPage;
+      prevPageBtn.disabled = currentPage <= 1;
+      nextPageBtn.disabled = currentPage >= totalPages;
+      gotoPageInput.max = totalPages;
+      gotoPageInput.value = currentPage;
+      pageSizeLabel.textContent = `${pageSize}/page`;
+      pageSizeOptions.forEach((option) => {
+        option.classList.toggle("active", Number(option.dataset.size) === pageSize);
+      });
+    }
+
+    function renderTable() {
+      const visibleRows = getVisibleRows();
+      const pagedRows = getPageRows(visibleRows);
+      if (recordBadge) {
+        recordBadge.textContent = `${visibleRows.length} records`;
+      }
+      const totalPages = Math.max(1, Math.ceil(visibleRows.length / pageSize));
+      tableSummary.textContent = `Total ${visibleRows.length}`;
+
+      tableBody.innerHTML = pagedRows.map((item) => `
+        <tr>
+          <td><input type="checkbox"></td>
+          <td>
+            <div class="cell-stack">
+              <div class="cell-main">${item.name}</div>
+              <div class="cell-sub">${item.subName}</div>
+            </div>
+          </td>
+          <td>${item.service}</td>
+          <td>${item.channel}</td>
+          <td><span class="tag ${stageTag(item.stage)}">${item.stage}</span></td>
+          <td><span class="tag ${frequencyTag(item.frequency)}">${item.frequency}</span></td>
+          <td>
+            <div class="cell-stack">
+              <div class="cell-main">${item.score}</div>
+              <div class="cell-sub">${item.tags}</div>
+            </div>
+          </td>
+          <td>${item.owner}</td>
+          <td>${item.lastTouch}</td>
+          <td>${item.lastOrder}</td>
+          <td>${item.orders}</td>
+          <td>${formatAmount(item.amount)}</td>
+          <td class="sticky-action-cell">
+            <div class="table-actions">
+              <button class="action-link secondary" type="button" data-action="view" data-id="${item.id}">查看</button>
+              <button class="action-link" type="button" data-action="edit" data-id="${item.id}">编辑</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+
+      renderPagination(visibleRows.length);
+    }
+
+    function openModal(modal) {
+      modal.classList.add("open");
+    }
+
+    function closeModal(modal) {
+      modal.classList.remove("open");
+    }
+
+    function fillForm(item) {
+      document.getElementById("fieldId").value = item.id;
+      document.getElementById("fieldName").value = item.name;
+      document.getElementById("fieldSubName").value = item.subName;
+      document.getElementById("fieldService").value = item.service;
+      document.getElementById("fieldChannel").value = item.channel;
+      document.getElementById("fieldStage").value = item.stage;
+      document.getElementById("fieldFrequency").value = item.frequency;
+      document.getElementById("fieldOwner").value = item.owner;
+      document.getElementById("fieldCity").value = item.city;
+      document.getElementById("fieldCountry").value = item.country;
+      document.getElementById("fieldTags").value = item.tags;
+      document.getElementById("fieldRemarks").value = item.remarks;
+    }
+
+    function collectForm() {
+      return {
+        id: document.getElementById("fieldId").value,
+        name: document.getElementById("fieldName").value,
+        subName: document.getElementById("fieldSubName").value,
+        service: document.getElementById("fieldService").value,
+        channel: document.getElementById("fieldChannel").value,
+        stage: document.getElementById("fieldStage").value,
+        frequency: document.getElementById("fieldFrequency").value,
+        score: "Medium",
+        owner: document.getElementById("fieldOwner").value,
+        city: document.getElementById("fieldCity").value,
+        country: document.getElementById("fieldCountry").value,
+        tags: document.getElementById("fieldTags").value,
+        remarks: document.getElementById("fieldRemarks").value,
+        lastTouch: "2026-03-22",
+        lastOrder: "-",
+        orders: 0,
+        amount: 0
+      };
+    }
+
+    function openCreateModal() {
+      activeId = null;
+      document.getElementById("editModalTitle").textContent = "新建伙伴";
+      fillForm({
+        id: `CUS-${Date.now().toString().slice(-6)}`,
+        name: "",
+        subName: "",
+        service: "Forwarder",
+        channel: "",
+        stage: "潜在 / 考察",
+        frequency: "中",
+        score: "Medium",
+        owner: "",
+        city: "",
+        country: "",
+        tags: "",
+        remarks: "",
+        lastTouch: "-",
+        lastOrder: "-",
+        orders: 0,
+        amount: 0
+      });
+      openModal(editModal);
+    }
+
+    function openEditModal(id) {
+      const item = rows.find((entry) => entry.id === id);
+      if (!item) return;
+      activeId = id;
+      document.getElementById("editModalTitle").textContent = "编辑伙伴";
+      fillForm(item);
+      openModal(editModal);
+    }
+
+    function openViewModal(id) {
+      const item = rows.find((entry) => entry.id === id);
+      if (!item) return;
+      activeId = id;
+      document.getElementById("infoList").innerHTML = [
+        ["档案编号", item.id],
+        ["伙伴名称", item.name],
+        ["副标题", item.subName],
+        ["服务类别", item.service],
+        ["来源渠道", item.channel],
+        ["当前阶段", item.stage],
+        ["负责人", item.owner],
+        ["城市", item.city],
+        ["国家", item.country]
+      ].map(([label, value]) => `<div class="info-row"><span>${label}</span><strong>${value || "-"}</strong></div>`).join("");
+      document.getElementById("summaryBox").textContent = item.remarks;
+      document.getElementById("detailTouch").textContent = item.lastTouch;
+      document.getElementById("detailOrder").textContent = item.lastOrder;
+      document.getElementById("detailOrders").textContent = item.orders;
+      document.getElementById("detailAmount").textContent = formatAmount(item.amount);
+      openModal(viewModal);
+    }
+
+    function saveCurrent() {
+      const data = collectForm();
+      if (!data.name.trim()) {
+        window.alert("请先填写伙伴名称。");
+        return;
+      }
+
+      if (activeId) {
+        rows = rows.map((item) => item.id === activeId ? { ...item, ...data } : item);
+      } else {
+        rows.unshift(data);
+      }
+
+      closeModal(editModal);
+      renderTable();
+    }
+
+    document.querySelectorAll("[data-close]").forEach((button) => {
+      button.addEventListener("click", () => closeModal(document.getElementById(button.dataset.close)));
+    });
+
+    [editModal, viewModal].forEach((modal) => {
+      modal.addEventListener("click", (event) => {
+        if (event.target === modal) closeModal(modal);
+      });
+    });
+
+    document.getElementById("createBtn").addEventListener("click", openCreateModal);
+    document.getElementById("saveBtn").addEventListener("click", saveCurrent);
+    document.getElementById("viewEditBtn").addEventListener("click", () => {
+      closeModal(viewModal);
+      openEditModal(activeId);
+    });
+
+    document.getElementById("searchBtn").addEventListener("click", renderTable);
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      document.getElementById("filterId").value = "";
+      document.getElementById("filterKeyword").value = "";
+      document.getElementById("filterService").value = "";
+      document.getElementById("filterCountry").value = "";
+      document.getElementById("filterOwner").value = "";
+      document.getElementById("filterStage").value = "";
+      currentPage = 1;
+      renderTable();
+    });
+
+    toggleFilterBtn.addEventListener("click", () => {
+      const collapsed = filterShell.classList.toggle("collapsed");
+      toggleFilterBtn.textContent = collapsed ? "展开" : "收起";
+    });
+
+    document.getElementById("tableBody").addEventListener("click", (event) => {
+      const action = event.target.closest("[data-action]");
+      if (!action) return;
+      if (action.dataset.action === "view") openViewModal(action.dataset.id);
+      if (action.dataset.action === "edit") openEditModal(action.dataset.id);
+    });
+
+    pageSizeTrigger.addEventListener("click", () => {
+      const expanded = pageSizePicker.classList.toggle("open");
+      pageSizeTrigger.setAttribute("aria-expanded", expanded ? "true" : "false");
+    });
+
+    pageSizeOptions.forEach((option) => {
+      option.addEventListener("click", () => {
+        pageSize = Number(option.dataset.size);
+        currentPage = 1;
+        pageSizePicker.classList.remove("open");
+        pageSizeTrigger.setAttribute("aria-expanded", "false");
+        renderTable();
+      });
+    });
+
+    prevPageBtn.addEventListener("click", () => {
+      currentPage = Math.max(1, currentPage - 1);
+      renderTable();
+    });
+
+    nextPageBtn.addEventListener("click", () => {
+      const totalPages = Math.max(1, Math.ceil(getVisibleRows().length / pageSize));
+      currentPage = Math.min(totalPages, currentPage + 1);
+      renderTable();
+    });
+
+    function applyGotoPage() {
+      const totalPages = Math.max(1, Math.ceil(getVisibleRows().length / pageSize));
+      const target = Number(gotoPageInput.value || 1);
+      currentPage = Math.min(totalPages, Math.max(1, target));
+      renderTable();
+    }
+
+    gotoPageInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        applyGotoPage();
+      }
+    });
+
+    gotoPageInput.addEventListener("blur", applyGotoPage);
+
+    document.addEventListener("click", (event) => {
+      if (!pageSizePicker.contains(event.target)) {
+        pageSizePicker.classList.remove("open");
+        pageSizeTrigger.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

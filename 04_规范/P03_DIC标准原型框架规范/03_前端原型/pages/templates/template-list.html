@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>标准列表页模板</title>
+  <link rel="stylesheet" href="../../shared/page.css">
+</head>
+<body>
+  <div class="page page-list">
+    <div class="page-body">
+      <section class="filter-shell">
+        <div class="filter-shell-head">
+          <div class="filter-shell-title">[模块名称]</div>
+          <div class="filter-shell-actions">
+            <button class="btn btn-primary" type="button">新建</button>
+            <button class="btn btn-secondary" type="button">删除</button>
+            <button class="btn btn-secondary" type="button">导入</button>
+            <button class="btn btn-secondary" type="button">导出</button>
+            <button class="btn btn-ghost" type="button">收起</button>
+          </div>
+        </div>
+        <div class="filter-shell-body">
+          <div class="filter-rows">
+            <div class="filter-row filter-row-top">
+              <label class="filter-inline-item filter-item-sm">
+                <span class="filter-inline-label">关键字</span>
+                <input class="field-input" placeholder="请输入关键字">
+              </label>
+              <label class="filter-inline-item filter-item-sm">
+                <span class="filter-inline-label">筛选项 A</span>
+                <select class="field-select">
+                  <option>全部</option>
+                </select>
+              </label>
+              <label class="filter-inline-item filter-item-sm">
+                <span class="filter-inline-label">筛选项 B</span>
+                <select class="field-select">
+                  <option>全部</option>
+                </select>
+              </label>
+              <label class="filter-inline-item filter-item-sm">
+                <span class="filter-inline-label">业务状态</span>
+                <select class="field-select">
+                  <option>全部</option>
+                </select>
+              </label>
+            </div>
+            <div class="filter-row filter-row-bottom">
+              <label class="filter-inline-item filter-item-sm">
+                <span class="filter-inline-label">补充项</span>
+                <select class="field-select">
+                  <option>全部</option>
+                </select>
+              </label>
+              <label class="filter-inline-item filter-item-sm">
+                <span class="filter-inline-label">补充项 B</span>
+                <select class="field-select">
+                  <option>全部</option>
+                </select>
+              </label>
+              <div class="filter-query-actions">
+                <button class="btn btn-primary" type="button">查询</button>
+                <button class="btn btn-ghost" type="button">重置</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="surface">
+        <div class="surface-body" style="padding: 0;">
+          <div class="table-scroll">
+            <table class="record-table">
+              <thead>
+                <tr>
+                  <th>[列]</th>
+                  <th>[列]</th>
+                  <th>[列]</th>
+                  <th class="sticky-action-header">[操作]</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>[数据]</td>
+                  <td>[数据]</td>
+                  <td>[数据]</td>
+                  <td class="sticky-action-cell">
+                    <div class="table-actions">
+                      <button class="action-link secondary" type="button">查看</button>
+                      <button class="action-link" type="button">编辑</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <div class="table-summary">Total 1</div>
+            <div class="pagination">
+              <button class="page-arrow" type="button">‹</button>
+              <button class="page-pill active" type="button">1</button>
+              <button class="page-arrow" type="button">›</button>
+              <div class="page-size-picker">
+                <button class="page-size-trigger" type="button">
+                  <span>25/page</span>
+                  <span class="page-size-caret">⌃</span>
+                </button>
+              </div>
+              <span class="page-goto-label">Go to</span>
+              <input class="page-goto-input" type="number" min="1" value="1">
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>

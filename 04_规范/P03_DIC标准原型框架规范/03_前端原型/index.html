@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>弗忧联盟前端规范原型</title>
+  <link rel="stylesheet" href="shared/shell.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-block">
+        <div class="brand-mark">
+          <img src="assets/company-logo-horizontal.png" alt="弗忧联盟" class="brand-logo">
+        </div>
+        <div class="brand-actions">
+          <button class="sidebar-refresh" id="refreshButton" type="button" title="刷新当前页面">↻</button>
+          <button class="sidebar-toggle" id="sidebarToggle" type="button" title="收起导航">≡</button>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="menu-item menu-item-top active" data-page="cockpit-panel" data-title="驾驶舱" data-caption="全局工作台">
+          <span class="menu-icon">CP</span>
+          <span class="menu-label">驾驶舱</span>
+        </div>
+
+        <div class="menu-group open">
+          <button class="menu-group-title" type="button">
+            <span class="menu-group-name">客户与供应商</span>
+            <span class="menu-arrow" aria-hidden="true"></span>
+          </button>
+          <div class="menu-group-items">
+            <div class="menu-item" data-page="customer-list" data-title="客户目录" data-caption="标准列表页">
+              <span class="menu-icon">CL</span>
+              <span class="menu-label">客户目录</span>
+            </div>
+            <div class="menu-item" data-page="supplier-list" data-title="合作供应商" data-caption="占位模块页">
+              <span class="menu-icon">SP</span>
+              <span class="menu-label">合作供应商</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-group open">
+          <button class="menu-group-title" type="button">
+            <span class="menu-group-name">业务协同</span>
+            <span class="menu-arrow" aria-hidden="true"></span>
+          </button>
+          <div class="menu-group-items">
+            <div class="menu-item" data-page="opportunity-list" data-title="商机与线索" data-caption="占位模块页">
+              <span class="menu-icon">OP</span>
+              <span class="menu-label">商机与线索</span>
+            </div>
+            <div class="menu-item" data-page="order-list" data-title="订单履约" data-caption="占位模块页">
+              <span class="menu-icon">OD</span>
+              <span class="menu-label">订单履约</span>
+            </div>
+            <div class="menu-item" data-page="settlement-list" data-title="财务结算" data-caption="占位模块页">
+              <span class="menu-icon">FN</span>
+              <span class="menu-label">财务结算</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-group open">
+          <button class="menu-group-title" type="button">
+            <span class="menu-group-name">系统设置</span>
+            <span class="menu-arrow" aria-hidden="true"></span>
+          </button>
+          <div class="menu-group-items">
+            <div class="menu-item" data-page="user-management" data-title="用户管理" data-caption="占位模块页">
+              <span class="menu-icon">US</span>
+              <span class="menu-label">用户管理</span>
+            </div>
+            <div class="menu-item" data-page="role-management" data-title="角色管理" data-caption="占位模块页">
+              <span class="menu-icon">RL</span>
+              <span class="menu-label">角色管理</span>
+            </div>
+            <div class="menu-item" data-page="dictionary-management" data-title="字典管理" data-caption="占位模块页">
+              <span class="menu-icon">DC</span>
+              <span class="menu-label">字典管理</span>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div class="topbar-left topbar-system">
+          <div class="topbar-title">采购运营平台</div>
+          <div class="topbar-version">v0.3 Prototype</div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="account" id="accountBox">
+            <button class="account-trigger" id="accountTrigger" type="button">
+              <span class="account-avatar">张</span>
+              <span class="account-meta">
+                <span class="account-name">张经理</span>
+                <span class="account-role" id="currentRoleText">产品总监</span>
+              </span>
+              <span class="account-caret" aria-hidden="true"></span>
+            </button>
+
+            <div class="account-menu">
+              <div class="account-section">
+                <div class="account-section-title">当前账号</div>
+                <button class="account-action" type="button">张经理 / zhang.pm@fuyo.com</button>
+              </div>
+
+              <div class="account-section">
+                <div class="account-section-title">原型演示角色</div>
+                <button class="role-option active" type="button" data-role="产品总监">产品总监</button>
+                <button class="role-option" type="button" data-role="采购经理">采购经理</button>
+                <button class="role-option" type="button" data-role="运营经理">运营经理</button>
+              </div>
+
+              <div class="account-section">
+                <div class="account-section-title">账号操作</div>
+                <button class="account-action" type="button">修改密码</button>
+                <button class="account-action" type="button">切换账号</button>
+                <button class="account-action" type="button">退出登录</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-area">
+        <div class="frame-shell">
+          <iframe id="contentFrame" class="content-frame" title="prototype-frame" src="pages/cockpit/panel.html"></iframe>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <script src="shared/shell.js"></script>
+</body>
+</html>
